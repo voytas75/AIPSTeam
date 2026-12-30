@@ -16,9 +16,9 @@ jobs:
         shell: [powershell, pwsh]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Checkout pinned PSAOAI source (no module import or installation)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: voytas75/PSAOAI
           ref: 6a19493e954214dfb193733edbaebd6922a23c4d
@@ -51,7 +51,7 @@ jobs:
           }
       - name: Upload receipts and logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: aipsteam-${{ matrix.shell }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.AIPSTEAM_EVIDENCE }}
